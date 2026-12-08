@@ -1,4 +1,4 @@
-sandbox.*
+sandbox*.*
 .vscode/settings.json
 03-Force-and-Motion/Circular Motion Formula Sheet.pdf
 figures/dum.*
@@ -10,3 +10,4 @@ figures/dum.*
 10-Rotational-Motion/.$PS10-06-incline_pulley.drawio.bkp
 10-Rotational-Motion/.$PS10-06-incline_pulley.drawio.dtmp
 
+sandbox2.md
