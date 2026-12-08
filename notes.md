@@ -39,6 +39,7 @@
     - [Angular Momentum](#angular-momentum)
       - [Single Particle](#single-particle)
       - [Systems of Particles](#systems-of-particles)
+        - [Origin Independence in the Center-of-Mass Frame](#origin-independence-in-the-center-of-mass-frame)
     - [Torque](#torque)
     - [Rotational Dynamics](#rotational-dynamics)
     - [Conservation of Angular Momentum](#conservation-of-angular-momentum)
@@ -455,6 +456,92 @@ For a particle with momentum $\vec{p}=m\vec{v}$, angular momentum about a fixed 
 | External torque relation | $\displaystyle \vec{\tau}_S^{\text{ext}} = \frac{d\vec{L}_S^{\text{sys}}}{dt}$, when internal forces act along the lines joining particle pairs so that $\vec{\tau}_S^{\text{int}}=\vec{0}$ |
 | Change of reference point | $\displaystyle \vec{L}_A = \vec{L}_B + \vec{r}_{A,B}\times\vec{p}_{\text{sys}}$, where $\vec{r}_{A,B}$ points from $A$ to $B$ and $\displaystyle \vec{p}_{\text{sys}}=\sum_{j=1}^{N}m_j\vec{v}_j$ |
 | Center-of-mass frame | If $\vec{p}_{\text{sys}}=\vec{0}$, then $\vec{L}_A=\vec{L}_B$ |
+
+##### Origin Independence in the Center-of-Mass Frame
+
+Angular momentum depends on the origin used to calculate the position vectors. If the origin is shifted by a constant vector $\vec{R}_0$, then
+
+$$
+\vec{r}_j'=\vec{r}_j-\vec{R}_0
+$$
+
+and the new angular momentum is
+
+$$
+\begin{aligned}
+\vec{L}'
+&=\sum_j \vec{r}_j'\times m_j\vec{v}_j \\
+&=\sum_j(\vec{r}_j-\vec{R}_0)\times m_j\vec{v}_j \\
+&=\vec{L}-\vec{R}_0\times\vec{p}_{\text{sys}},
+\end{aligned}
+$$
+
+where
+
+$$
+\vec{p}_{\text{sys}}=\sum_jm_j\vec{v}_j.
+$$
+
+Thus, in a general frame, shifting the origin changes the angular momentum by
+$-\vec{R}_0\times\vec{p}_{\text{sys}}$.
+
+In the translating, non-rotating center-of-mass (CM) frame, the CM is at rest and
+
+$$
+\vec{p}_{\text{CM}}'=\sum_jm_j\vec{v}_j'=0.
+$$
+
+Therefore,
+
+$$
+\boxed{\vec{L}'=\vec{L}}
+\qquad\text{for any origin fixed in the CM frame.}
+$$
+
+This does not mean that angular momentum is independent of origin in every frame. The result follows specifically from the zero total linear momentum in the CM frame.
+
+For example, consider two equal masses $m_1=m_2=m$ at opposite ends of a rigid massless rod. Relative to the CM,
+
+$$
+\vec{r}_2'=-\vec{r}_1',
+\qquad
+\vec{v}_2'=-\vec{v}_1'.
+$$
+
+Calculating about the CM gives
+
+$$
+\vec{L}_{\text{CM}}
+=\vec{r}_1'\times m\vec{v}_1'
+ +\vec{r}_2'\times m\vec{v}_2'
+=2\left(\vec{r}_1'\times m\vec{v}_1'\right).
+$$
+
+If the origin is shifted to mass 1, the contribution from mass 1 is zero, while the contribution from mass 2 becomes
+
+$$
+(-2\vec{r}_1')\times(-m\vec{v}_1')
+=2\left(\vec{r}_1'\times m\vec{v}_1'\right).
+$$
+
+Both origins give the same angular momentum because the total momentum relative to the CM is zero.
+
+The same property explains the clean separation of translational and internal kinetic energy:
+
+$$
+T_{\text{lab}}
+=\frac{1}{2}Mv_{\text{CM}}^2+T_{\text{CM}}.
+$$
+
+The cross term contains
+
+$$
+\vec{v}_{\text{CM}}\cdot\sum_jm_j\vec{v}_j'
+=\vec{v}_{\text{CM}}\cdot\vec{0}
+=0.
+$$
+
+Consequently, after transforming to the CM frame, a convenient point can be selected as the origin without introducing an additional $\vec{R}_0\times\vec{p}_{\text{sys}}$ term.
 
 ### Torque
 
