@@ -1,8 +1,11 @@
-Question 
+# SymPy Mechanics: Point Velocities and Reference Frames
 
-Can you explain this statement from sympy's vector
-vel(frame)[source]
-The velocity Vector of this Point in the ReferenceFrame.
+```python
+set_vel(frame, vec) frame.
+```
+
+* Stores the velocity of this point in the given reference frame.
+* The velocity Vector of this Point in the ReferenceFrame.
 
 Parameters:
 frame : ReferenceFrame
@@ -11,25 +14,48 @@ The frame in which the returned velocity vector will be defined in
 
 Examples
 
+```python
 from sympy.physics.vector import Point, ReferenceFrame, dynamicsymbols
 N = ReferenceFrame('N')
 p1 = Point('p1')
-p1.set_vel(N, 10 * N.x)
+p1.set_vel(N, 10 *N.x)
 p1.vel(N)
 10*N.x
-Velocities will be automatically calculated if possible, otherwise a ValueError will be returned. If it is possible to calculate multiple different velocities from the relative points, the points defined most directly relative to this point will be used. In the case of inconsistent relative positions of points, incorrect velocities may be returned. It is up to the user to define prior relative positions and velocities of points in a self-consistent way.
+```
+
+Velocities will be automatically calculated if possible, otherwise a
+ValueError will be returned. If it is possible to calculate multiple
+different velocities from the relative points, the points defined most
+directly relative to this point will be used. In the case of inconsistent
+relative positions of points, incorrect velocities may be returned.
+It is up to the user to define prior relative positions and velocities
+of points in a self-consistent way.
 
 ----
 
-
-The docstring for `Point.vel(frame)` describes how SymPy resolves and caches point velocities across a network of `Point` and `ReferenceFrame` objects.
+The docstring for `Point.vel(frame)` describes how SymPy resolves and
+caches point velocities across a network of `Point` and `ReferenceFrame`
+objects.
 
 ### How `Point.vel(frame)` Works
 
-* **Direct lookup vs. automatic calculation:** If a velocity for this `Point` in `frame` has already been stored via `set_vel(frame, vec)` or an earlier `vel(frame)` call, SymPy returns it directly. Otherwise, it searches adjacent `Point`s connected by position vectors (`locatenew` or `set_pos`) and known velocities/angular velocities to compute the velocity automatically.
-* **When a `ValueError` happens:** If there is no complete chain of known positions, velocities, and angular velocities linking the point to `frame`, SymPy cannot determine the velocity and raises a `ValueError`.
-* **Precedence for multiple paths ("most directly relative"):** If a point can reach a known velocity through more than one intermediate point or path, SymPy prioritizes connections that are most directly attached to that point rather than taking a longer indirect route.
-* **User responsibility for self-consistency:** SymPy does not automatically validate whether your chosen positions, velocities, and angular velocities contradict one another (for example, setting `p2.set_pos(p1, r)` while also setting conflicting `p1.set_vel(N, ...)` and `p2.set_vel(N, ...)` values). If the definitions conflict, the calculated result can be wrong.
+* **Direct lookup vs. automatic calculation:** If a velocity for this `Point`
+  in `frame` has already been stored via `set_vel(frame, vec)` or an earlier
+  `vel(frame)` call, SymPy returns it directly. Otherwise, it searches adjacent
+  `Point`s connected by position vectors (`locatenew` or `set_pos`) and known
+  velocities/angular velocities to compute the velocity automatically.
+* **When a `ValueError` happens:** If there is no complete chain of known
+  positions, velocities, and angular velocities linking the point to `frame`,
+  SymPy cannot determine the velocity and raises a `ValueError`.
+* **Precedence for multiple paths ("most directly relative"):** If a point can
+  reach a known velocity through more than one intermediate point or path,
+  SymPy prioritizes connections that are most directly attached to that point
+  rather than taking a longer indirect route.
+* **User responsibility for self-consistency:** SymPy does not automatically
+  validate whether your chosen positions, velocities, and angular velocities
+  contradict one another (for example, setting `p2.set_pos(p1, r)` while also
+  setting conflicting `p1.set_vel(N, ...)` and `p2.set_vel(N, ...)` values).
+  If the definitions conflict, the calculated result can be wrong.
 
 ### Practical Takeaway for Your Frames Setup
 
@@ -38,6 +64,7 @@ In your `N` and `B` particle setup:
 1. Anchor `O` and `O_prime` in `N`, set `B`'s angular velocity in `N`, and set each particle's velocity in `B`.
 2. Call `P1.vel(N)` only after those pieces are consistent, and avoid manually overriding a point's velocity unless you intend to fix it to a specific value.
 3. If you ever get a `ValueError`, check which link in the chain between `O`, `O_prime`, `B`, and `P_i` is missing a velocity or angular velocity.
+
 ----
 
 Q2:
@@ -112,7 +139,7 @@ Because frame $B$ is rotated by $\theta(t)$ about $\hat{n}_z$, we have $\hat{b}_
 
 $$\mathbf{r}^{P_1/O} = \left(3 + x_1\cos\theta - y_1\sin\theta\right)\hat{n}_x + \left(2 + x_1\sin\theta + y_1\cos\theta\right)\hat{n}_y$$
 
----
+----
 
 ### 2. Velocity of $P_1$ in Newtonian Frame $N$
 
@@ -122,27 +149,20 @@ There are two equivalent ways to get $\mathbf{v}^{P_1/N}$:
 
 $$\mathbf{v}^{P_1/N} = \mathbf{v}^{O'/N} + \mathbf{v}^{P_1/B} + \boldsymbol{\omega}^{B/N} \times \mathbf{r}^{P_1/O'}$$
 
-
-
 With $\mathbf{v}^{P_1/B} = \dot{x}_1\hat{b}_x + \dot{y}_1\hat{b}_y$ and $\boldsymbol{\omega}^{B/N} = \dot{\theta}\hat{b}_z$:
 
 $$\boldsymbol{\omega}^{B/N} \times \mathbf{r}^{P_1/O'} = (\dot{\theta}\hat{b}_z) \times (x_1\hat{b}_x + y_1\hat{b}_y) = -\dot{\theta}y_1\hat{b}_x + \dot{\theta}x_1\hat{b}_y$$
 
-
-
 So in frame $B$'s basis (plus $\mathbf{v}^{O'/N}$):
 
 $$\mathbf{v}^{P_1/N} = \mathbf{v}^{O'/N} + \left(\dot{x}_1 - \dot{\theta}y_1\right)\hat{b}_x + \left(\dot{y}_1 + \dot{\theta}x_1\right)\hat{b}_y$$
-
 
 * **Direct time derivative of $\mathbf{r}^{P_1/O}$ in $N$:**
 Differentiating the $N$-basis components directly gives the exact same vector in $N$:
 
 $$\mathbf{v}^{P_1/N} = \frac{{}^N d}{dt}\mathbf{r}^{P_1/O}$$
 
-
-
----
+----
 
 ### 3. SymPy Check in Frame $N$
 
@@ -185,19 +205,16 @@ For a particle `pa1` of mass $m_1$ located at point $P_1$:
 
 $$\mathbf{L}^{P_1/N} = m_1 \mathbf{v}^{P_1/N} = m_1 \left[ \mathbf{v}^{O'/N} + \left(\dot{x}_1 - \dot{\theta}y_1\right)\hat{b}_x + \left(\dot{y}_1 + \dot{\theta}x_1\right)\hat{b}_y \right]$$
 
-
 * **Momentum relative to frame $B$:**
 
 $$\mathbf{L}^{P_1/B} = m_1 \mathbf{v}^{P_1/B} = m_1 \left(\dot{x}_1\hat{b}_x + \dot{y}_1\hat{b}_y\right)$$
-
-
 
 Notice two key differences:
 
 1. **Frame choice ($N$ vs. $B$):** $\mathbf{L}^{P_1/N}$ uses the inertial velocity $\mathbf{v}^{P_1/N}$ (including translation of $O'$ and rotation of $B$), whereas $\mathbf{L}^{P_1/B}$ uses only the velocity $\mathbf{v}^{P_1/B}$ observed inside $B$.
 2. **Basis choice (`.express(N)` vs. `.express(B)`):** Both momentum vectors are physical vectors—calling `.express(N)` or `.express(B)` simply rewrites their components along the unit vectors of $N$ or $B$ without changing the physical vector itself.
 
----
+----
 
 ### 2. SymPy Script Expressing Both Momenta in $N$ and $B$
 
@@ -240,31 +257,122 @@ print("L_B in N basis:", L_B.express(N).simplify())
 
 ### 3. What You See in Each Basis
 
-* **`L_N.express(B)`** keeps the velocity components compact in terms 
-  of $\dot{x}_1 - \dot{\theta}y_1$ and $\dot{y}_1 + \dot{\theta}x_1$ 
-  (plus $\mathbf{v}^{O'/N}$), which is often easiest to read when 
+* **`L_N.express(B)`** keeps the velocity components compact in terms
+  of $\dot{x}_1 - \dot{\theta}y_1$ and $\dot{y}_1 + \dot{\theta}x_1$
+  (plus $\mathbf{v}^{O'/N}$), which is often easiest to read when
   coordinates are defined in $B$.
   
-* **`L_N.express(N)`** expands $\hat{b}_x$ and $\hat{b}_y$ into 
+* **`L_N.express(N)`** expands $\hat{b}_x$ and $\hat{b}_y$ into
   $\cos\theta\,\hat{n}_x + \sin\theta\,\hat{n}_y$ and $-\sin\theta\,\hat{n}_x + \cos\theta\,\hat{n}_y$,
-  showing the Cartesian components directly in the Newtonian frame—handy 
+  showing the Cartesian components directly in the Newtonian frame—handy
   when taking $\mathbf{F} = \frac{{}^N d}{dt}\mathbf{L}^N$.
 
-* **`L_B.express(B)` vs. `L_B.express(N)`** both represent 
-  $m_1(\dot{x}_1\hat{b}_x + \dot{y}_1\hat{b}_y)$, differing only in 
-  whether the unit vectors are written in the 
+* **`L_B.express(B)` vs. `L_B.express(N)`** both represent
+  $m_1(\dot{x}_1\hat{b}_x + \dot{y}_1\hat{b}_y)$, differing only in
+  whether the unit vectors are written in the
   $\{\hat{b}_x, \hat{b}_y\}$ or $\{\hat{n}_x, \hat{n}_y\}$ basis.
 
 ----
 
 ### 4. Key Takeaways
 
-1. The choice of frame for the linear momentum vector affects the velocity 
-   used: $N$ includes all motion relative to the inertial frame, while 
+1. The choice of frame for the linear momentum vector affects the velocity
+   used: $N$ includes all motion relative to the inertial frame, while
    $B$ only includes motion relative to the body frame.
-2. The choice of basis for expressing the vector does not change 
+2. The choice of basis for expressing the vector does not change
    the physical vector itself; it only changes how the components are written.
-3. Expressing $L_N$ in $B$ is often more compact when coordinates are defined 
+3. Expressing $L_N$ in $B$ is often more compact when coordinates are defined
    in $B$, while expressing it in $N$ is useful for Newtonian calculations.
-4. $L_B$ is simpler because it only depends on the relative motion within 
+4. $L_B$ is simpler because it only depends on the relative motion within
    $B$, and its expression in different bases is straightforward.
+
+----
+----
+
+## Position and Velocity in Multiple Frames
+
+When two reference frames—say an inertial frame $N$ and a moving/rotating frame $B$ —interact, there are two separate things to keep straight:
+
+* Position: Where a point P is located relative to a chosen origin ($O$ in $N$ vs. $A$ attached to $B$), and how to express that vector in either frame's basis ($N.x$, $N.y$, $N.z$ or $B.x$, $B.y$, $B.z$).
+* Velocity: Which observer is watching the motion ($N$ vs. $B$) and whether $B$ is translating and rotating relative to $N$.
+
+1. How Position Works Across Two Frames
+A ReferenceFrame defines a set of unit basis vectors
+($N.x$, $N.y$, $N.z$ and $B.x$, $B.y$, $B.z$), while a Point defines a
+location in space. If frame $B$ is rotated by angle $\theta(t)$ about
+$N.z$ and has its local origin $A$ at position $(x_A(t), y_A(t))$ from
+a fixed origin $O$ in $N$:
+
+* Position of $A$ from $O$: $\mathbf{r}_{O \to A} = x_A N.\mathbf{x} + y_A N.\mathbf{y}$
+* Position of $P$ from $A$ (measured in $B$'s coordinates): $\mathbf{r}_{A \to P} = r\cos\phi\, B.\mathbf{x} + r\sin\phi\, B.\mathbf{y}$
+* Total position of $P$ from $O$: $\mathbf{r}_{O \to P} = \mathbf{r}_{O \to A} + \mathbf{r}_{A \to P}$
+
+Because $\mathbf{r}_{O \to P}$ is a geometric vector, it is the same physical vector regardless of which basis you write it in—me.express(r_OP, $N$) projects it onto $N$'s axes, while me.express(r_OP, $B$) projects it onto $B$'s axes.
+2. How Velocity Differs Between Frame B and Frame N
+Velocity is not basis-independent in the same way a static position vector is—it depends on which frame takes the time derivative:
+
+* Velocity of P relative to A, observed in frame B ($\mathbf{v}_{P/B}$):
+
+   An observer locked to frame B sees A as stationary and only sees P moving at (r, \phi) within B.
+* Velocity of P in inertial frame N ($\mathbf{v}_{P/N}$):
+
+   An observer in N sees three contributions:
+  * $\mathbf{v}_{A/N}$: frame B's origin A translating in N.
+  * $\mathbf{v}_{P/B}$: P moving inside B.
+  * $\mathbf{\omega}_{B/N} \times \mathbf{r}_{A \to P}$: extra velocity from B rotating at $\mathbf{\omega}_{B/N} = \dot{\theta}\, N.\mathbf{z}$.
+Once $\mathbf{v}_{P/N}$ is computed in N, you can still choose to express that vector in either basis (me.express(v_P_in_N, N) or me.express(v_P_in_N, B)). Note that differentiating in frame N (.dt(N)) and expressing components in basis B (.express(B)) are two distinct operations:
+* `.dt(frame)` changes which observer's time derivative you take.
+* `.express(frame)` changes which coordinate axes you write the components along.
+
+3. Complete SymPy Example: Translating & Rotating Frame B
+
+```python
+import sympy as sp
+import sympy.physics.mechanics as me
+
+### Time-varying coordinates
+
+x_A, y_A = me.dynamicsymbols('x_A y_A') # origin A of frame B in N
+theta = me.dynamicsymbols('theta') # rotation of B about N.z
+r, phi = me.dynamicsymbols('r phi') # polar coords of P relative to A in B
+
+### Frames: N (inertial) and B (translating + rotating)
+
+N = me.ReferenceFrame('N')
+B = N.orientnew('B', 'Axis', [theta, N.z])
+
+### Points: O fixed in N, A moves with B, P moves relative to A
+
+O = me.Point('O')
+O.set_vel(N, 0)
+
+A = O.locatenew('A', x_A *N.x + y_A* N.y)
+A.set_vel(N, A.pos_from(O).dt(N))
+
+P = A.locatenew('P', r *(sp.cos(phi)* B.x + sp.sin(phi) * B.y))
+
+### Position from O, velocity observed in B, and velocity observed in N
+
+
+r_OP = P.pos_from(O)
+v_P_in_B = P.pos_from(A).dt(B)
+v_P_in_N = r_OP.dt(N)
+
+print(
+   "r_OP in N basis:\n", 
+   me.express(r_OP, N).applyfunc(sp.trigsimp)
+)
+
+print(
+   "\nv_P relative to A, observed in B:\n", 
+   me.express(v_P_in_B, B).applyfunc(sp.trigsimp)
+)
+
+print(
+   "\nv_P observed in N, expressed in B basis:\n", 
+   me.express(v_P_in_N, B).applyfunc(sp.trigsimp)
+)
+```
+
+In the final output, notice how $\mathbf{v}_{P/N}$ expressed in B's basis combines $r'$ and $\phi'$ (motion in B), $\theta'$ (rotation of B), and $x_A'$, $y_A'$ (translation of B's origin A, rotated into B via $\cos\theta$ and $\sin\theta$).
+Would you like to see how this same two-frame setup feeds into acceleration or a RigidBody attached to frame B?
