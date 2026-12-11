@@ -47,7 +47,8 @@
         "mathrm",
         "numer",
         "orientnew",
-        "rationaliser"
+        "rationaliser",
+        "spm"
     ],
     "cSpell.ignoreRegExpList": [
         "/\\\\[A-Za-z]+/g",
