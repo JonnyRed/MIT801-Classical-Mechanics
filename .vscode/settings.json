@@ -43,12 +43,14 @@
         }
     ],
     "cSpell.words": [
+        "applyfunc",
         "locatenew",
         "mathrm",
         "numer",
         "orientnew",
         "rationaliser",
-        "spm"
+        "spm",
+        "trigsimp"
     ],
     "cSpell.ignoreRegExpList": [
         "/\\\\[A-Za-z]+/g",
